@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Apply the saved theme before the first paint.
+        try {
+            if (localStorage.getItem('surfacehunter.theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch { /* Storage may be unavailable in private browsing. */ }
+    </script>
     
     <!-- SEO Meta Tags -->
     <title>Surface Hunter Pro - Advanced OSINT & Security Research Tool by Dharmendra Kumar</title>
@@ -49,6 +57,7 @@
         }
 
         :root {
+            color-scheme: dark;
             --bg-dark: #050B12;
             --bg-secondary: #080F19;
             --bg-card: #0D1722;
@@ -166,6 +175,116 @@
             align-items: center;
         }
 
+        .theme-toggle {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--primary-text);
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-accent);
+            background: rgba(0, 180, 190, 0.1);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--primary-accent);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle .moon,
+        [data-theme="light"] .theme-toggle .sun { display: none; }
+        [data-theme="light"] .theme-toggle .moon { display: block; }
+
+        .explore-menu {
+            position: relative;
+        }
+
+        .explore-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text-light);
+            font: inherit;
+            font-weight: 700;
+            padding: 9px 15px;
+            border: 1px solid var(--primary-cyan);
+            border-radius: 10px;
+            background: rgba(0, 255, 238, 0.04);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .explore-button:hover,
+        .explore-menu.is-open .explore-button {
+            color: var(--primary-cyan);
+            background: rgba(0, 255, 238, 0.12);
+            box-shadow: 0 0 18px rgba(0, 255, 238, 0.16);
+        }
+
+        .explore-button .fa-chevron-up {
+            display: none;
+        }
+
+        .explore-menu.is-open .fa-chevron-down {
+            display: none;
+        }
+
+        .explore-menu.is-open .fa-chevron-up {
+            display: inline-block;
+        }
+
+        .explore-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 110;
+            min-width: 220px;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            background: rgba(13, 23, 34, 0.98);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 238, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+
+        .explore-menu.is-open .explore-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .explore-item {
+            display: block;
+            width: 100%;
+            padding: 12px 13px;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-light);
+            font: inherit;
+            font-size: 0.82rem;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .explore-item:hover,
+        .explore-item:focus-visible {
+            outline: none;
+            color: var(--primary-cyan);
+            background: rgba(0, 255, 238, 0.1);
+        }
+
         .nav-link {
             color: var(--text-light);
             text-decoration: none;
@@ -193,7 +312,7 @@
         }
 
         header {
-            padding: 75px 20px 65px;
+            padding: 12px 20px;
             text-align: center;
             background: linear-gradient(180deg, rgba(18, 18, 24, 0.8) 0%, transparent 100%);
         }
@@ -765,7 +884,7 @@
             }
 
             header {
-                padding: 42px 16px 34px;
+                padding: 8px 16px;
             }
 
             .hero-title {
@@ -858,7 +977,6 @@
         }
 
         header {
-            padding: 78px 20px 58px;
             background: linear-gradient(180deg, rgba(13, 20, 32, 0.72), transparent);
         }
 
@@ -964,6 +1082,8 @@
         .card-icon {
             width: 46px;
             height: 46px;
+            flex-shrink: 0;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
             border-radius: 13px;
             font-size: 1.45em;
         }
@@ -990,7 +1110,7 @@
 
         .footer-content {
             max-width: 1180px;
-            grid-template-columns: 1.2fr 0.8fr 1fr;
+            grid-template-columns: 1fr auto;
             gap: 28px;
             margin-bottom: 22px;
         }
@@ -1005,22 +1125,6 @@
             line-height: 1.45;
             margin-bottom: 0;
             font-size: 0.82rem;
-        }
-
-        .footer-quick-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 14px;
-        }
-
-        .footer-quick-links a {
-            color: #94a3b8;
-            font-size: 0.82rem;
-            text-decoration: none;
-        }
-
-        .footer-quick-links a:hover {
-            color: var(--primary-cyan);
         }
 
         .social-links {
@@ -1041,10 +1145,6 @@
         }
 
         @media (max-width: 768px) {
-            header {
-                padding: 48px 16px 36px;
-            }
-
             .hero-title {
                 letter-spacing: 2px;
             }
@@ -1322,15 +1422,11 @@
         }
 
         .section-title i { color: var(--primary-accent); margin-right: 10px; }
-        .card-icon i { color: var(--primary-accent); font-size: 1.15rem; }
 
         .footer-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--primary-accent); text-decoration: none; font-weight: 800; letter-spacing: .04em; margin-bottom: 14px; }
         .footer-logo img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(0,229,204,.6); }
         .footer-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
         .footer-tag { padding: 5px 9px; border: 1px solid var(--border-color); border-radius: 999px; color: var(--secondary-text); font-size: .68rem; }
-        .footer-link { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 7px 0; color: var(--secondary-text); text-decoration: none; font-size: .78rem; border-bottom: 1px solid rgba(38,56,71,.55); }
-        .footer-link i { color: var(--primary-accent); font-size: .7rem; }
-        .footer-link:hover { color: var(--primary-text); }
         .footer-handle { color: var(--primary-accent); font-size: .78rem; }
         .back-to-top { border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 12px; background: var(--bg-card); color: var(--secondary-text); cursor: pointer; transition: .2s ease; }
         .back-to-top:hover { border-color: var(--primary-accent); color: var(--primary-accent); transform: translateY(-2px); }
@@ -1340,16 +1436,88 @@
         .footer-bottom .back-to-top:hover { transform: translateY(calc(-50% - 2px)); }
 
         @media (max-width: 768px) {
-            .nav-container { flex-wrap: wrap; }
+            .nav-container { padding: 0 12px; }
+            .logo { width: auto; gap: 8px; font-size: clamp(.75rem, 3.6vw, 1.1rem); }
             .nav-toggle { display: grid; place-items: center; margin-left: auto; }
-            .nav-links { display: none; width: 100%; flex-direction: column; gap: 6px; padding: 12px 0 4px; }
-            .nav-links.is-open { display: flex; }
+            .nav-links { display: contents; }
+            .nav-links:not(.is-open) > :is(.nav-link, .explore-menu) { display: none; }
+            .nav-link, .explore-menu { order: 1; }
             .nav-link { width: 100%; justify-content: center; }
+            .explore-menu { width: 100%; }
+            .explore-button { width: 100%; justify-content: center; }
+            .explore-menu:not(.is-open) .explore-dropdown { display: none; }
+            .explore-dropdown { position: static; width: 100%; margin-top: 6px; box-shadow: none; }
             .footer-content { grid-template-columns: 1fr; gap: 24px; }
             .footer-bottom { flex-direction: column; gap: 12px; }
             .footer-bottom .back-to-top { position: static; transform: none; }
             .footer-bottom .back-to-top:hover { transform: translateY(-2px); }
         }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg-card: #fff;
+            --primary-text: #102540;
+            --text-light: var(--primary-text);
+            --secondary-text: #475e76;
+            --text-muted: var(--secondary-text);
+            --primary-accent: #00786f;
+            --primary-cyan: #006b9e;
+            --accent-orange: #a93212;
+            --border-color: #c4d7e9;
+        }
+
+        [data-theme="light"] body { background: #f5f9fc; }
+        [data-theme="light"] body::before,
+        [data-theme="light"] .matrix-bg { display: none; }
+        [data-theme="light"] header { background: transparent; }
+        [data-theme="light"] :is(nav, footer) {
+            background: rgba(248, 251, 254, .96);
+            border-color: var(--border-color);
+            box-shadow: none;
+        }
+
+        [data-theme="light"] :is(.logo, .nav-link, .section-title, .footer-section a) {
+            text-shadow: none;
+        }
+
+        [data-theme="light"] :is(.explore-dropdown, .search-panel, .dork-card, .notification) {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+            box-shadow: 0 10px 30px rgba(30, 70, 115, .08);
+        }
+
+        [data-theme="light"] :is(.search-title, .stat-number, .section-title) {
+            color: var(--primary-text);
+        }
+
+        [data-theme="light"] :is(.search-description, .panel-notice, .stat-label, .section-subtitle, .card-description) {
+            color: var(--secondary-text);
+        }
+
+        [data-theme="light"] :is(.search-title i, .panel-notice i, .input-icon, .stat-icon) {
+            color: var(--primary-accent);
+        }
+
+        [data-theme="light"] :is(.stats-grid, .stat-card, .card-meta, .footer-bottom) {
+            border-color: var(--border-color);
+        }
+
+        [data-theme="light"] input[type="text"] {
+            background: #f8fbff;
+            border-color: #6687a8;
+            color: var(--primary-text);
+        }
+
+        [data-theme="light"] input[type="text"]:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 107, 158, .15);
+        }
+
+        [data-theme="light"] .card-icon { background: #ddf6f4; box-shadow: none; }
+        [data-theme="light"] .severity-critical { color: #a31224; }
+        [data-theme="light"] .severity-medium { color: #794b00; }
+        [data-theme="light"] .severity-low { color: #216327; }
+        [data-theme="light"] .footer-section .social-link:hover { color: #fff; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -1375,12 +1543,34 @@
                 <div class="nav-link" onclick="switchPage('owasp')">
                     <i class="fas fa-bug"></i> OWASP Top-25
                 </div>
-                <a href="https://dharmstm.github.io/Threat-Matrix/" target="_blank" class="nav-link">
-                    <i class="fas fa-globe"></i> ThreatMatrix
-                </a>
-                <a href="https://www.linkedin.com/in/dharmstm/" target="_blank" class="nav-link">
-                    <i class="fab fa-linkedin"></i> Connect
-                </a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path class="moon" d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"/>
+                        <g class="sun">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+                        </g>
+                    </svg>
+                </button>
+                <div class="explore-menu" id="exploreMenu">
+                    <button class="explore-button" id="exploreButton" type="button" aria-expanded="false" aria-haspopup="true">
+                        Explore
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                    </button>
+                    <div class="explore-dropdown" id="exploreDropdown" role="menu">
+                        <a class="explore-item" role="menuitem" href="https://dharmstm.github.io/writeup/" target="_blank" rel="noopener">
+                            Writeup
+                        </a>
+                        <a class="explore-item" role="menuitem" href="https://dharmstm.github.io/Threat-Matrix/" target="_blank" rel="noopener">
+                            ThreatMatrix
+                        </a>
+                        <a class="explore-item" role="menuitem" href="https://dharmstm.github.io/portfolio/" target="_blank" rel="noopener">
+                            Portfolio
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
@@ -1540,15 +1730,6 @@
                 </div>
             </div>
             <div class="footer-section">
-                <h3><i class="fas fa-link"></i> Quick Links</h3>
-                <div class="footer-quick-links">
-                    <a class="footer-link" href="https://dharmstm.github.io/portfolio/" target="_blank" rel="noopener">Portfolio Website <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    <a class="footer-link" href="https://github.com/dharmstm" target="_blank" rel="noopener">GitHub Repository <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    <a class="footer-link" href="https://medium.com/@dharmstm" target="_blank" rel="noopener">Medium Blog <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    <a class="footer-link" href="https://www.linkedin.com/in/dharmstm/" target="_blank" rel="noopener">LinkedIn Profile <i class="fas fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
                 <h3><i class="fas fa-user-shield"></i> Connect With Me</h3>
                 <p><strong>Dharmendra Kumar</strong><br>
                 Cybersecurity Researcher &amp; Developer<br><span class="footer-handle">@dharmstm</span></p>
@@ -1594,7 +1775,7 @@
         <div class="notification-body" id="notifBody"></div>
     </div>
 
-    <script src="js/app.js" defer></script>
+    <script src="js/app.js?v=20261224-2" defer></script>
     <script type="text/plain" aria-hidden="true">
         // Matrix Rain Effect
         const canvas = document.getElementById('matrix');

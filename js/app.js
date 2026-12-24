@@ -429,19 +429,6 @@
             }, 500);
         }
 
-        const categoryIconMap = {
-            'ðŸ”': 'fa-lock', 'âš ï¸': 'fa-triangle-exclamation', 'ðŸ’‰': 'fa-syringe', 'ðŸ”‘': 'fa-key',
-            'â†ªï¸': 'fa-arrow-up-right-from-square', 'ðŸ“‚': 'fa-folder-open', 'ðŸŽ­': 'fa-masks-theater',
-            'ðŸ“¤': 'fa-cloud-arrow-up', 'ðŸ“„': 'fa-file-lines', 'ðŸ”Œ': 'fa-plug', 'ðŸ“‹': 'fa-list',
-            'âš™ï¸': 'fa-gear', 'ðŸ“': 'fa-pen-to-square', 'ðŸ”“': 'fa-lock-open', 'ðŸŒ': 'fa-globe',
-            'ðŸ—‚ï¸': 'fa-folder-tree', 'ðŸ’¾': 'fa-floppy-disk', 'ðŸ—ï¸': 'fa-key', 'ðŸ“§': 'fa-envelope',
-            'ðŸ–¥ï¸': 'fa-display', 'ðŸ“¹': 'fa-video', 'â˜ï¸': 'fa-cloud', 'ðŸ”': 'fa-magnifying-glass', 'âš¡': 'fa-bolt'
-        };
-
-        function renderCategoryIcon(icon) {
-            return `<i class="fas ${categoryIconMap[icon] || 'fa-shield-halved'}" aria-hidden="true"></i>`;
-        }
-
         // Generate Dorkware Cards
         function generateDorkwareCards() {
             const grid = document.getElementById('dorkwareGrid');
@@ -452,7 +439,7 @@
                 card.innerHTML = `
                     <div class="card-content">
                         <div class="card-header">
-                            <div class="card-icon">${renderCategoryIcon(dork.icon)}</div>
+                            <div class="card-icon" aria-hidden="true">${dork.icon}</div>
                             <div class="card-title">${dork.name}</div>
                         </div>
                         <div class="card-description">${dork.description}</div>
@@ -480,7 +467,7 @@
                 card.innerHTML = `
                     <div class="card-content">
                         <div class="card-header">
-                            <div class="card-icon">${renderCategoryIcon(dork.icon)}</div>
+                            <div class="card-icon" aria-hidden="true">${dork.icon}</div>
                             <div class="card-title">${dork.name}</div>
                         </div>
                         <div class="card-description">${dork.description}</div>
@@ -502,8 +489,54 @@
         generateDorkwareCards();
         generateOWASPCards();
 
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+
+        function updateThemeLabel() {
+            const label = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+            themeToggle.setAttribute('aria-label', label);
+            themeToggle.title = label;
+        }
+
+        updateThemeLabel();
+        themeToggle.addEventListener('click', () => {
+            root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            updateThemeLabel();
+            try {
+                localStorage.setItem('surfacehunter.theme', root.dataset.theme);
+            } catch { /* The toggle still works for this page view. */ }
+        });
+
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.querySelector('.nav-links');
+        const exploreMenu = document.getElementById('exploreMenu');
+        const exploreButton = document.getElementById('exploreButton');
+
+        function closeExploreMenu() {
+            if (!exploreMenu || !exploreButton) return;
+            exploreMenu.classList.remove('is-open');
+            exploreButton.setAttribute('aria-expanded', 'false');
+        }
+
+        if (exploreMenu && exploreButton) {
+            exploreButton.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const isOpen = exploreMenu.classList.toggle('is-open');
+                exploreButton.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!exploreMenu.contains(event.target)) closeExploreMenu();
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeExploreMenu();
+                    exploreButton.focus();
+                }
+            });
+        }
+
         if (navToggle && navLinks) {
             navToggle.addEventListener('click', () => {
                 const isOpen = navLinks.classList.toggle('is-open');
