@@ -11,7 +11,7 @@
 
 **A powerful browser-based reconnaissance tool for penetration testers, bug bounty hunters, and security researchers.**
 
-[🚀 Live Demo](https://dharmendrastm.github.io/GoogleDork/) • [📖 Documentation](#-how-it-works) • [🤝 Contribute](#-contributing)
+[🚀 Live Demo](https://dharmstm.github.io/SurfaceHunter/) • [📖 Documentation](#-how-it-works) • [🤝 Contribute](#-contributing)
 
 ---
 
@@ -209,7 +209,7 @@ filetype: # Find specific file types
 
 1. **Visit the Live Demo**
    ```
-   https://dharmendrastm.github.io/GoogleDork/
+   https://dharmstm.github.io/SurfaceHunter/
    ```
 
 2. **Enter Your Target Domain**
@@ -226,22 +226,22 @@ filetype: # Find specific file types
 
 ```bash
 # Fork this repository
-git clone https://github.com/dharmendrastm/GoogleDork.git
-cd GoogleDork
+git clone https://github.com/dharmstm/SurfaceHunter.git
+cd SurfaceHunter
 
 # Enable GitHub Pages
 # Settings → Pages → Source: main branch
 
 # Your instance will be live at:
-# https://yourusername.github.io/GoogleDork/
+# https://dharmstm.github.io/SurfaceHunter/
 ```
 
 ### Local Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/dharmendrastm/GoogleDork.git
-cd GoogleDork
+git clone https://github.com/dharmstm/SurfaceHunter.git
+cd SurfaceHunter
 
 # Open in browser
 open index.html
@@ -399,8 +399,8 @@ copies of the Software...
 
 **Penetration Tester | Security Researcher | OSINT Enthusiast**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-dharmendrastm-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/dharmendrastm/)
-[![GitHub](https://img.shields.io/badge/GitHub-dharmendrastm-181717?style=for-the-badge&logo=github)](https://github.com/dharmendrastm)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-dharmstm-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/dharmstm/)
+[![GitHub](https://img.shields.io/badge/GitHub-dharmstm-181717?style=for-the-badge&logo=github)](https://github.com/dharmstm)
 
 **Also known as:** `dharmendrahacker` • `dharmendracyberhack`
 
@@ -410,9 +410,9 @@ copies of the Software...
 
 Have questions? Want to collaborate? Reach out!
 
-📧 **Professional inquiries:** [LinkedIn](https://www.linkedin.com/in/dharmendrastm/)  
-🐛 **Bug reports:** [GitHub Issues](https://github.com/dharmendrastm/GoogleDork/issues)  
-💡 **Feature requests:** [Discussions](https://github.com/dharmendrastm/GoogleDork/discussions)
+📧 **Professional inquiries:** [LinkedIn](https://www.linkedin.com/in/dharmstm/)  
+🐛 **Bug reports:** [GitHub Issues](https://github.com/dharmstm/SurfaceHunter/issues)  
+💡 **Feature requests:** [Discussions](https://github.com/dharmstm/SurfaceHunter/discussions)
 
 </div>
 
@@ -432,8 +432,8 @@ Have questions? Want to collaborate? Reach out!
 
 **SurfaceHunter — Hunt the Attack Surface, Not the Vulnerabilities**
 
-[![Star History](https://img.shields.io/github/stars/dharmendrastm/GoogleDork?style=social)](https://github.com/dharmendrastm/GoogleDork/stargazers)
-[![Follow](https://img.shields.io/github/followers/dharmendrastm?style=social)](https://github.com/dharmendrastm)
+[![Star History](https://img.shields.io/github/stars/dharmstm/SurfaceHunter?style=social)](https://github.com/dharmstm/SurfaceHunter/stargazers)
+[![Follow](https://img.shields.io/github/followers/dharmstm?style=social)](https://github.com/dharmstm)
 
 ---
 
@@ -449,7 +449,7 @@ Have questions? Want to collaborate? Reach out!
 
 ### 🛡️ Security Notice
 
-Found a security issue? Please report responsibly via [private disclosure](https://github.com/dharmendrastm/GoogleDork/security/advisories/new).
+Found a security issue? Please report responsibly via [private disclosure](https://github.com/dharmstm/SurfaceHunter/security/advisories/new).
 
 </div>
 
@@ -457,14 +457,14 @@ Found a security issue? Please report responsibly via [private disclosure](https
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-blue?style=for-the-badge)](https://dharmstm.github.io/portfolio)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-blue?style=for-the-badge)](https://dharmstm.github.io/portfolio/)
 [![GitHub](https://img.shields.io/badge/GitHub-dharmstm-black?style=for-the-badge\&logo=github)](https://github.com/dharmstm)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-dharmstm-blue?style=for-the-badge\&logo=linkedin)](https://linkedin.com/in/dharmstm)
-[![TryHackMe](https://img.shields.io/badge/TryHackMe-dharmstm-red?style=for-the-badge\&logo=tryhackme)](https://tryhackme.com/p/dharmstm)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-dharmstm-blue?style=for-the-badge\&logo=linkedin)](https://www.linkedin.com/in/dharmstm/)
 [![Medium](https://img.shields.io/badge/Medium-dharmstm-black?style=for-the-badge\&logo=medium)](https://medium.com/@dharmstm)
 [![X](https://img.shields.io/badge/X-@dharmstm-black?style=for-the-badge\&logo=x)](https://x.com/dharmstm)
-[![Instagram](https://img.shields.io/badge/Instagram-dharmstm-E4405F?style=for-the-badge\&logo=instagram)](https://instagram.com/dharmstm)
-[![Facebook](https://img.shields.io/badge/Facebook-dharmendracyberhacks-1877F2?style=for-the-badge\&logo=facebook)](https://facebook.com/dharmendracyberhacks)
+[![Instagram](https://img.shields.io/badge/Instagram-dharmstm-E4405F?style=for-the-badge\&logo=instagram)](https://www.instagram.com/dharmstm/)
+[![YouTube](https://img.shields.io/badge/YouTube-CyberWithDharm-FF0000?style=for-the-badge\&logo=youtube)](https://www.youtube.com/@CyberWithDharm)
+[![Facebook](https://img.shields.io/badge/Facebook-cyberwithdharmx-1877F2?style=for-the-badge\&logo=facebook)](https://www.facebook.com/cyberwithdharmx)
 
 </div>
 
@@ -476,10 +476,14 @@ Found a security issue? Please report responsibly via [private disclosure](https
 * 🛡️ **Cybersecurity Engineer & Penetration Tester**
 * 🎖️ **eJPT v2 Certified**
 * 🏆 **NASA, Ulta Beauty & Dreamscape Hall of Fame**
-* 🌐 **Portfolio:** https://dharmstm.github.io/portfolio
-* 🔗 **LinkedIn:** https://linkedin.com/in/dharmstm
+* 🌐 **Portfolio:** https://dharmstm.github.io/portfolio/
+* 🔗 **LinkedIn:** https://www.linkedin.com/in/dharmstm/
 * 💻 **GitHub:** https://github.com/dharmstm
-* 🚩 **TryHackMe:** https://tryhackme.com/p/dharmstm
+* 📝 **Medium:** https://medium.com/@dharmstm
+* 🐦 **X/Twitter:** https://x.com/dharmstm
+* 🎥 **YouTube:** https://www.youtube.com/@CyberWithDharm
+* 📘 **Facebook:** https://www.facebook.com/cyberwithdharmx
+* 📷 **Instagram:** https://www.instagram.com/dharmstm/
 
 <!--
 🔑 ADVANCED SEO KEYWORDS
